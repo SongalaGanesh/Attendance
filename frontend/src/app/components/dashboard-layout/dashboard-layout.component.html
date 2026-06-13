@@ -1,0 +1,66 @@
+<div class="layout-container">
+  <!-- Sidebar -->
+  <aside class="glass-panel sidebar">
+    <div class="brand">
+      <span class="material-icons logo-icon">blur_on</span>
+      <h2>HR Core</h2>
+    </div>
+
+    <nav class="nav-menu">
+      <a routerLink="summary" routerLinkActive="active-link" class="nav-item">
+        <span class="material-icons">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="employees" routerLinkActive="active-link" class="nav-item">
+        <span class="material-icons">people</span>
+        <span>Employees</span>
+      </a>
+      <a routerLink="attendance" routerLinkActive="active-link" class="nav-item">
+        <span class="material-icons">alarm</span>
+        <span>Attendance</span>
+      </a>
+      <a routerLink="leaves" routerLinkActive="active-link" class="nav-item">
+        <span class="material-icons">card_travel</span>
+        <span>Leaves</span>
+      </a>
+      <a routerLink="payroll" routerLinkActive="active-link" class="nav-item">
+        <span class="material-icons">payments</span>
+        <span>Payroll</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="profile-summary">
+        <span class="material-icons avatar">account_circle</span>
+        <div class="profile-info">
+          <span class="username">{{ username() }}</span>
+          <span class="role">{{ roleName() }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="onLogout()">
+        <span class="material-icons">logout</span>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Panel -->
+  <main class="main-content">
+    <header class="header">
+      <div class="header-title">
+        <h1>HR & Payroll Portal</h1>
+        <p class="subtitle">System Status: Active</p>
+      </div>
+      <div class="header-actions">
+        <div class="date-badge glass-panel">
+          <span class="material-icons">event</span>
+          <span>{{ todayDate }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-body">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

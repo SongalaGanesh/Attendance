@@ -1,0 +1,65 @@
+<div class="leaves-container">
+  <div class="glass-panel action-bar">
+    <div class="status-selector">
+      <label>Filter Status:</label>
+      <select class="custom-input status-input" [(ngModel)]="selectedStatus" (change)="onStatusChange()">
+        <option value="">ALL REQUESTS</option>
+        <option value="PENDING">PENDING</option>
+        <option value="APPROVED">APPROVED</option>
+        <option value="REJECTED">REJECTED</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="glass-panel table-box">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Employee Code</th>
+          <th>Name</th>
+          <th>Leave Type</th>
+          <th>Duration</th>
+          <th>Total Days</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (leave of leaves(); track leave.id) {
+          <tr>
+            <td><strong>{{ leave.employee.employeeCode }}</strong></td>
+            <td>{{ leave.employee.firstName }} {{ leave.employee.lastName }}</td>
+            <td><span class="type-badge">{{ leave.leaveType }}</span></td>
+            <td>{{ leave.fromDate }} to {{ leave.toDate }}</td>
+            <td>{{ leave.totalDays }} days</td>
+            <td>{{ leave.reason || 'N/A' }}</td>
+            <td>
+              <span [class]="getStatusClass(leave.status)">
+                {{ leave.status }}
+              </span>
+            </td>
+            <td>
+              @if (leave.status === 'PENDING') {
+                <div class="action-cell">
+                  <button class="approve-btn" (click)="onAction(leave.id, true)">
+                    <span class="material-icons">check</span>
+                  </button>
+                  <button class="reject-btn" (click)="onAction(leave.id, false)">
+                    <span class="material-icons">close</span>
+                  </button>
+                </div>
+              } @else {
+                <span class="actioned-text">Actioned</span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty-state">No leave applications found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

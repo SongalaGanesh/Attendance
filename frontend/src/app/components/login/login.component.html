@@ -1,0 +1,64 @@
+<div class="login-container">
+  <div class="glass-panel login-card">
+    <div class="header">
+      <div class="logo-circle">
+        <span class="material-icons">domain</span>
+      </div>
+      <h1>Enterprise HR Portal</h1>
+      <p>Sign in to manage employee resources</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      @if (errorMessage()) {
+        <div class="error-alert">
+          <span class="material-icons">error_outline</span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <div class="form-group">
+        <label for="username">Username / Employee Code</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">person</span>
+          <input 
+            id="username"
+            name="username"
+            type="text" 
+            class="custom-input" 
+            placeholder="Enter username" 
+            [(ngModel)]="credentials.username"
+            required
+            #usernameInput="ngModel">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">lock</span>
+          <input 
+            id="password" 
+            name="password"
+            type="password" 
+            class="custom-input" 
+            placeholder="Enter password" 
+            [(ngModel)]="credentials.password"
+            required
+            #passwordInput="ngModel">
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn-primary login-btn" 
+        [disabled]="loginForm.invalid || loading()">
+        @if (loading()) {
+          <span>Signing in...</span>
+        } @else {
+          <span>Login</span>
+          <span class="material-icons">arrow_forward</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>

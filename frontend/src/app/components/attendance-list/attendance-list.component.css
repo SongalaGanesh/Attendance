@@ -1,0 +1,49 @@
+.attendance-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.action-bar {
+  display: flex;
+  padding: 16px 24px;
+}
+.date-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.date-selector label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.date-input {
+  width: 200px;
+  background: #0f172a;
+}
+.table-box {
+  overflow-x: auto;
+  padding: 12px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.data-table th, .data-table td {
+  padding: 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.data-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 40px !important;
+}

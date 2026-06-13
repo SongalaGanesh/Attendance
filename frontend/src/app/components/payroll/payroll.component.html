@@ -1,0 +1,82 @@
+<div class="payroll-container">
+  <div class="flex-row">
+    <!-- Process Panel Form -->
+    <div class="glass-panel form-box col-4">
+      <h3>Generate Salary Payout</h3>
+      <form (ngSubmit)="onProcess()" class="process-form">
+        <div class="form-group">
+          <label>Select Employee</label>
+          <select class="custom-input" [(ngModel)]="payrollInput.employeeId" name="employeeId" required>
+            <option value="">-- Choose Employee --</option>
+            @for (emp of employees(); track emp.id) {
+              <option [value]="emp.id">{{ emp.firstName }} {{ emp.lastName }} ({{ emp.employeeCode }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Payroll Period (Month & Year)</label>
+          <div class="inline-row">
+            <select class="custom-input select-month" [(ngModel)]="payrollInput.month" name="month" required>
+              @for (m of months; track m.val) {
+                <option [value]="m.val">{{ m.name }}</option>
+              }
+            </select>
+            <input type="number" class="custom-input input-year" [(ngModel)]="payrollInput.year" name="year" required placeholder="Year">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Total Office Working Days</label>
+          <input type="number" class="custom-input" [(ngModel)]="payrollInput.workingDays" name="workingDays" required placeholder="Ex: 22">
+        </div>
+
+        <button type="submit" class="btn-primary process-btn" [disabled]="loading()">
+          @if (loading()) {
+            <span>Processing...</span>
+          } @else {
+            <span class="material-icons">payments</span>
+            <span>Process Salary Payout</span>
+          }
+        </button>
+      </form>
+    </div>
+
+    <!-- History Listing Panel -->
+    <div class="glass-panel history-box col-8">
+      <h3>Recent Salary Payout Records</h3>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Employee</th>
+              <th>Period</th>
+              <th>Pres / Leave / Abs</th>
+              <th>Gross Salary</th>
+              <th>Net Payout</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of payrollList(); track p.id) {
+              <tr>
+                <td><strong>{{ p.employee.employeeCode }}</strong></td>
+                <td>{{ p.employee.firstName }} {{ p.employee.lastName }}</td>
+                <td>{{ getMonthName(p.month) }} {{ p.year }}</td>
+                <td>{{ p.presentDays }} / {{ p.approvedLeaveDays }} / {{ p.absentDays }} d</td>
+                <td>₹{{ p.grossSalary | number:'1.2-2' }}</td>
+                <td><strong>₹{{ p.netSalary | number:'1.2-2' }}</strong></td>
+                <td><span class="badge-present">{{ p.status }}</span></td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-state">No processed payroll records found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="summary-container">
+  <!-- Grid Cards -->
+  <div class="metrics-grid">
+    <div class="glass-panel metric-card">
+      <div class="card-icon blue-gradient">
+        <span class="material-icons">people</span>
+      </div>
+      <div class="card-info">
+        <span class="card-label">Total Employees</span>
+        <h3 class="card-value">{{ metrics().totalEmployees }}</h3>
+      </div>
+    </div>
+
+    <div class="glass-panel metric-card">
+      <div class="card-icon green-gradient">
+        <span class="material-icons">check_circle</span>
+      </div>
+      <div class="card-info">
+        <span class="card-label">Present Today</span>
+        <h3 class="card-value">{{ metrics().presentToday }}</h3>
+      </div>
+    </div>
+
+    <div class="glass-panel metric-card">
+      <div class="card-icon red-gradient">
+        <span class="material-icons">cancel</span>
+      </div>
+      <div class="card-info">
+        <span class="card-label">Absent Today</span>
+        <h3 class="card-value">{{ metrics().absentToday }}</h3>
+      </div>
+    </div>
+
+    <div class="glass-panel metric-card">
+      <div class="card-icon orange-gradient">
+        <span class="material-icons">pending_actions</span>
+      </div>
+      <div class="card-info">
+        <span class="card-label">Pending Leaves</span>
+        <h3 class="card-value">{{ metrics().pendingLeaves }}</h3>
+      </div>
+    </div>
+
+    <div class="glass-panel metric-card double-width">
+      <div class="card-icon purple-gradient">
+        <span class="material-icons">payments</span>
+      </div>
+      <div class="card-info">
+        <span class="card-label">Monthly Payroll Spent</span>
+        <h3 class="card-value">₹{{ metrics().monthlyPayrollAmount | number:'1.2-2' }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions / Live status summary -->
+  <div class="row">
+    <div class="glass-panel details-box">
+      <div class="box-header">
+        <h3>WhatsApp Verification Status</h3>
+        <span class="badge-present">Online</span>
+      </div>
+      <div class="box-content">
+        <p>The system is listening for employee messages on the Meta Graph API interface.</p>
+        <div class="cmd-list">
+          <div class="cmd-item">
+            <span class="cmd-name">ATTENDANCE</span>
+            <span class="cmd-desc">Check-in location pin verification</span>
+          </div>
+          <div class="cmd-item">
+            <span class="cmd-name">CHECKOUT</span>
+            <span class="cmd-desc">Check-out location distance verification</span>
+          </div>
+          <div class="cmd-item">
+            <span class="cmd-name">LEAVE</span>
+            <span class="cmd-desc">State machine dialogue leave request wizard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

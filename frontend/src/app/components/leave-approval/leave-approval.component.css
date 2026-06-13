@@ -1,0 +1,114 @@
+.leaves-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.action-bar {
+  display: flex;
+  padding: 16px 24px;
+}
+.status-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.status-selector label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.status-input {
+  width: 200px;
+  background: #0f172a;
+}
+.table-box {
+  overflow-x: auto;
+  padding: 12px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.data-table th, .data-table td {
+  padding: 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.data-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.type-badge {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.status-pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-orange);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-approved {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-green);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-rejected {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-red);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.action-cell {
+  display: flex;
+  gap: 8px;
+}
+.approve-btn, .reject-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.approve-btn {
+  color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.1);
+}
+.approve-btn:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+.reject-btn {
+  color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.1);
+}
+.reject-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+.actioned-text {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 40px !important;
+}

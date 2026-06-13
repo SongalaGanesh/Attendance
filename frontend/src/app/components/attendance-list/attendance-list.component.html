@@ -1,0 +1,49 @@
+<div class="attendance-container">
+  <div class="glass-panel action-bar">
+    <div class="date-selector">
+      <label>Filter Date:</label>
+      <input 
+        type="date" 
+        class="custom-input date-input" 
+        [(ngModel)]="selectedDate" 
+        (change)="onDateChange()">
+    </div>
+  </div>
+
+  <div class="glass-panel table-box">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Employee Code</th>
+          <th>Employee Name</th>
+          <th>Check-in Time</th>
+          <th>Check-out Time</th>
+          <th>Distance</th>
+          <th>Hours Logged</th>
+          <th>Verification Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (att of attendanceList(); track att.id) {
+          <tr>
+            <td><strong>{{ att.employee.employeeCode }}</strong></td>
+            <td>{{ att.employee.firstName }} {{ att.employee.lastName }}</td>
+            <td>{{ att.checkInTime || 'N/A' }}</td>
+            <td>{{ att.checkOutTime || 'N/A' }}</td>
+            <td>{{ att.distanceMeters ? att.distanceMeters + ' meters' : 'N/A' }}</td>
+            <td>{{ att.totalWorkingHours ? att.totalWorkingHours + ' hrs' : 'N/A' }}</td>
+            <td>
+              <span [class]="att.attendanceStatus === 'PRESENT' ? 'badge-present' : 'badge-invalid'">
+                {{ att.attendanceStatus }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty-state">No attendance records found for this date.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

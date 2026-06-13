@@ -1,0 +1,154 @@
+<div class="employee-container">
+  <div class="glass-panel action-bar">
+    <div class="search-box">
+      <span class="material-icons search-icon">search</span>
+      <input 
+        type="text" 
+        placeholder="Search employees..." 
+        class="custom-input" 
+        [(ngModel)]="searchQuery" 
+        (input)="onSearchChange()">
+    </div>
+    <button class="btn-primary" (click)="openAddForm()">
+      <span class="material-icons">person_add</span>
+      <span>Add Employee</span>
+    </button>
+  </div>
+
+  <!-- Main employee grid table -->
+  <div class="glass-panel table-box">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>WhatsApp</th>
+          <th>Salary</th>
+          <th>Office Coordinate</th>
+          <th>Radius</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of employees(); track emp.id) {
+          <tr>
+            <td><strong>{{ emp.employeeCode }}</strong></td>
+            <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.whatsappNumber }}</td>
+            <td>₹{{ emp.monthlySalary | number:'1.2-2' }}</td>
+            <td><span class="coor">{{ emp.officeLatitude }}, {{ emp.officeLongitude }}</span></td>
+            <td>{{ emp.allowedRadiusMeters }}m</td>
+            <td>
+              <span [class]="emp.status === 'ACTIVE' ? 'badge-present' : 'badge-invalid'">
+                {{ emp.status }}
+              </span>
+            </td>
+            <td class="action-cell">
+              <button class="icon-btn edit-btn" (click)="openEditForm(emp)">
+                <span class="material-icons">edit</span>
+              </button>
+              <button class="icon-btn delete-btn" (click)="onDelete(emp.id)">
+                <span class="material-icons">delete</span>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9" class="empty-state">No employees found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add/Edit form Modal popup drawer -->
+  @if (showForm()) {
+    <div class="modal-overlay">
+      <div class="glass-panel modal-card">
+        <div class="modal-header">
+          <h2>{{ isEditMode() ? 'Edit Employee Details' : 'Add New Employee' }}</h2>
+          <button class="close-btn" (click)="closeForm()">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+        
+        <form (ngSubmit)="onSave()" class="modal-form">
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label>First Name</label>
+              <input type="text" class="custom-input" [(ngModel)]="currentEmployee.firstName" name="firstName" required>
+            </div>
+            <div class="form-group col-6">
+              <label>Last Name</label>
+              <input type="text" class="custom-input" [(ngModel)]="currentEmployee.lastName" name="lastName" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label>Employee Code</label>
+              <input type="text" class="custom-input" [(ngModel)]="currentEmployee.employeeCode" name="employeeCode" required [disabled]="isEditMode()">
+            </div>
+            <div class="form-group col-6">
+              <label>Email Address</label>
+              <input type="email" class="custom-input" [(ngModel)]="currentEmployee.email" name="email" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label>Mobile Number</label>
+              <input type="text" class="custom-input" [(ngModel)]="currentEmployee.mobileNumber" name="mobileNumber" required>
+            </div>
+            <div class="form-group col-6">
+              <label>WhatsApp Number</label>
+              <input type="text" class="custom-input" [(ngModel)]="currentEmployee.whatsappNumber" name="whatsappNumber" required placeholder="Ex: 919876543210">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label>Joining Date</label>
+              <input type="date" class="custom-input" [(ngModel)]="currentEmployee.joiningDate" name="joiningDate" required>
+            </div>
+            <div class="form-group col-6">
+              <label>Monthly Salary (INR)</label>
+              <input type="number" class="custom-input" [(ngModel)]="currentEmployee.monthlySalary" name="monthlySalary" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-4">
+              <label>Office Latitude</label>
+              <input type="number" step="any" class="custom-input" [(ngModel)]="currentEmployee.officeLatitude" name="officeLatitude" required>
+            </div>
+            <div class="form-group col-4">
+              <label>Office Longitude</label>
+              <input type="number" step="any" class="custom-input" [(ngModel)]="currentEmployee.officeLongitude" name="officeLongitude" required>
+            </div>
+            <div class="form-group col-4">
+              <label>Allowed Radius (m)</label>
+              <input type="number" class="custom-input" [(ngModel)]="currentEmployee.allowedRadiusMeters" name="allowedRadiusMeters" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select class="custom-input" [(ngModel)]="currentEmployee.status" name="status">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="INACTIVE">INACTIVE</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" (click)="closeForm()">Cancel</button>
+            <button type="submit" class="btn-primary">Save Details</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
